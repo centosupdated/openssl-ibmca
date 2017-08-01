@@ -1,22 +1,17 @@
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 1.2.0
-Release: 10%{?dist}
+Version: 1.3.0
+Release: 2%{?dist}
 License: OpenSSL
 Group: System Environment/Libraries
 URL: http://sourceforge.net/projects/opencryptoki
-Source0: http://downloads.sourceforge.net/opencryptoki/%{name}-%{version}.tar.gz
+Source0: http://downloads.sourceforge.net/opencryptoki/%{name}-%{version}.tar.bz2
 # https://bugzilla.redhat.com/show_bug.cgi?id=584765
-Patch0: openssl-ibmca-1.2.0-libica-soname.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=749638
-Patch1: openssl-ibmca-1.2.0-ofb.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1074976
-Patch2: openssl-ibmca-1.2.0-sha256-length.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1075474
-Patch3: openssl-ibmca-1.2.0-signature-flag.patch
-Requires: libica >= 2.1.0
-BuildRequires: libica-devel >= 2.1.0
-BuildRequires: automake libtool
+Patch0: openssl-ibmca-1.3.0-libica-soname.patch
+# https://sourceforge.net/p/opencryptoki/ibmca/ci/4f064851bc63df3bd5bb89b73fe49ed7c0257775/
+Patch1: openssl-ibmca-1.3.0-sha512-fix.patch
+Requires: libica >= 3.0.0
+BuildRequires: libica-devel >= 3.0.0
 ExclusiveArch: s390 s390x
 
 %description
@@ -26,15 +21,11 @@ A dynamic OpenSSL engine for IBMCA crypto hardware on IBM zSeries machines.
 %prep
 %setup -q
 %patch0 -p1 -b .libica-soname
-%patch1 -p0 -b .ofb
-%patch2 -p1 -b .1074976
-%patch3 -p1 -b .1075474
-
-sh ./bootstrap.sh
+%patch1 -p1 -b .sha512-fix
 
 
 %build
-%configure 
+%configure
 make %{?_smp_mflags}
 
 
@@ -45,14 +36,26 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libibmca.la
 mkdir -p $RPM_BUILD_ROOT%{_libdir}/openssl/engines
 mv $RPM_BUILD_ROOT%{_libdir}/*.so $RPM_BUILD_ROOT%{_libdir}/openssl/engines
 
-mv openssl.cnf.sample openssl.cnf.sample.%{_arch}
+pushd src
+sed -e 's|/usr/local/lib|%{_libdir}/openssl/engines|' openssl.cnf.sample > openssl.cnf.sample.%{_arch}
+popd
+
 
 %files
-%doc README openssl.cnf.sample.%{_arch}
+%doc INSTALL README src/openssl.cnf.sample.%{_arch}
 %{_libdir}/openssl/engines/libibmca.so
+%{_mandir}/man5/ibmca.5*
 
 
 %changelog
+* Fri Mar 31 2017 Dan Horák <dhorak@redhat.com> - 1.3.0-2
+- add fix for SHA512 EVP digest struct
+- Related: #1274385
+
+* Tue Feb 14 2017 Dan Horák <dhorak@redhat.com> - 1.3.0-1
+- rebased to 1.3.0 (#1274385)
+- Resolves: #1274385
+
 * Wed Mar 26 2014 Dan Horák <dan[at]danny.cz - 1.2.0-10
 - set signature method flag (#1075474)
 - Resolves: #1075474
