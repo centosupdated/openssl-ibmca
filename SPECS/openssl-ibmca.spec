@@ -1,17 +1,16 @@
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 1.3.0
-Release: 2%{?dist}
-License: OpenSSL
+Version: 1.4.0
+Release: 1%{?dist}
+License: ASL 2.0
 Group: System Environment/Libraries
-URL: http://sourceforge.net/projects/opencryptoki
-Source0: http://downloads.sourceforge.net/opencryptoki/%{name}-%{version}.tar.bz2
+URL: https://github.com/opencryptoki
+Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # https://bugzilla.redhat.com/show_bug.cgi?id=584765
-Patch0: openssl-ibmca-1.3.0-libica-soname.patch
-# https://sourceforge.net/p/opencryptoki/ibmca/ci/4f064851bc63df3bd5bb89b73fe49ed7c0257775/
-Patch1: openssl-ibmca-1.3.0-sha512-fix.patch
-Requires: libica >= 3.0.0
-BuildRequires: libica-devel >= 3.0.0
+Patch0: openssl-ibmca-1.4.0-libica-soname.patch
+Requires: libica >= 3.1.0
+BuildRequires: libica-devel >= 3.1.0
+BuildRequires: automake libtool
 ExclusiveArch: s390 s390x
 
 %description
@@ -21,7 +20,8 @@ A dynamic OpenSSL engine for IBMCA crypto hardware on IBM zSeries machines.
 %prep
 %setup -q
 %patch0 -p1 -b .libica-soname
-%patch1 -p1 -b .sha512-fix
+
+sh ./bootstrap.sh
 
 
 %build
@@ -42,12 +42,16 @@ popd
 
 
 %files
-%doc INSTALL README src/openssl.cnf.sample.%{_arch}
+%doc ChangeLog README.md src/openssl.cnf.sample.%{_arch}
 %{_libdir}/openssl/engines/libibmca.so
 %{_mandir}/man5/ibmca.5*
 
 
 %changelog
+* Tue Sep 19 2017 Dan Horák <dhorak@redhat.com> - 1.4.0-1
+- update to 1.4.0
+- Resolves: #1456516
+
 * Fri Mar 31 2017 Dan Horák <dhorak@redhat.com> - 1.3.0-2
 - add fix for SHA512 EVP digest struct
 - Related: #1274385
