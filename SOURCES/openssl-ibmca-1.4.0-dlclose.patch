@@ -1,0 +1,27 @@
+From 3643313edee0c94ec2701c538a1544d118d02892 Mon Sep 17 00:00:00 2001
+From: Eduardo Barretto <ebarretto@linux.vnet.ibm.com>
+Date: Thu, 22 Mar 2018 10:53:31 -0300
+Subject: [PATCH] Fix dlclose logic
+
+dlclose returns 0 on success and the current code was treating success
+as an error.
+This fixes #37.
+
+Signed-off-by: Eduardo Barretto <ebarretto@linux.vnet.ibm.com>
+---
+ src/e_ibmca.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/e_ibmca.c b/src/e_ibmca.c
+index 6b1512a..6feda5d 100644
+--- a/src/e_ibmca.c
++++ b/src/e_ibmca.c
+@@ -1745,7 +1745,7 @@ static int ibmca_finish(ENGINE * e)
+ 		return 0;
+ 	}
+ 	release_context(ibmca_handle);
+-	if (!dlclose(ibmca_dso)) {
++	if (dlclose(ibmca_dso)) {
+ 		IBMCAerr(IBMCA_F_IBMCA_FINISH, IBMCA_R_DSO_FAILURE);
+ 		return 0;
+ 	}

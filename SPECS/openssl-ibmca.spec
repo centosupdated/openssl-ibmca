@@ -1,13 +1,16 @@
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
 Version: 1.4.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: ASL 2.0
 Group: System Environment/Libraries
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # https://bugzilla.redhat.com/show_bug.cgi?id=584765
 Patch0: openssl-ibmca-1.4.0-libica-soname.patch
+# https://github.com/opencryptoki/openssl-ibmca/commit/3643313edee0c94ec2701c538a1544d118d02892
+# https://bugzilla.redhat.com/show_bug.cgi?id=1585235
+Patch1: openssl-ibmca-1.4.0-dlclose.patch
 Requires: libica >= 3.1.0
 BuildRequires: libica-devel >= 3.1.0
 BuildRequires: automake libtool
@@ -20,6 +23,7 @@ A dynamic OpenSSL engine for IBMCA crypto hardware on IBM zSeries machines.
 %prep
 %setup -q
 %patch0 -p1 -b .libica-soname
+%patch1 -p1 -b .dlclose
 
 sh ./bootstrap.sh
 
@@ -48,6 +52,10 @@ popd
 
 
 %changelog
+* Thu Jun 21 2018 Dan Horák <dhorak@redhat.com> - 1.4.0-2
+- fix dlclose logic
+- Resolves: #1595162
+
 * Tue Sep 19 2017 Dan Horák <dhorak@redhat.com> - 1.4.0-1
 - update to 1.4.0
 - Resolves: #1456516
