@@ -2,18 +2,12 @@
 
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 2.0.0
-Release: 2%{?dist}
+Version: 2.0.3
+Release: 1%{?dist}
 License: ASL 2.0
 Group: System Environment/Libraries
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
-# https://bugzilla.redhat.com/show_bug.cgi?id=584765
-Patch0: %{name}-2.0.0-libica-soname.patch
-# https://github.com/opencryptoki/openssl-ibmca/pull/44
-Patch1: %{name}-2.0.0-linking.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1655654
-Patch2: %{name}-2.0.0-rsa.patch
 Requires: libica >= 3.3.0
 BuildRequires: gcc
 BuildRequires: libica-devel >= 3.3.0
@@ -53,6 +47,10 @@ popd
 
 
 %changelog
+* Mon Apr 29 2019 Dan Horák <dhorak[at]redhat.com> - 2.0.3-1
+- updated to 2.0.3 (#1666622)
+- Resolves: #1666622 #1659427 #1683099
+
 * Tue Dec 11 2018 Dan Horák <dhorak[at]redhat.com> - 2.0.0-2
 - Fix doing rsa-me, altough rsa-crt would be possible
 - Resolves: #1655654
