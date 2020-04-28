@@ -2,15 +2,15 @@
 
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 2.0.3
+Version: 2.1.0
 Release: 1%{?dist}
 License: ASL 2.0
 Group: System Environment/Libraries
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
-Requires: libica >= 3.3.0
+Requires: libica >= 3.6.0
 BuildRequires: gcc
-BuildRequires: libica-devel >= 3.3.0
+BuildRequires: libica-devel >= 3.6.0
 BuildRequires: automake libtool
 ExclusiveArch: s390 s390x
 
@@ -47,6 +47,10 @@ popd
 
 
 %changelog
+* Tue Nov 05 2019 Dan Horák <dhorak[at]redhat.com> - 2.1.0-1
+- updated to 2.1.0 (#1726242)
+- Resolves: #1726242, #1723854
+
 * Mon Apr 29 2019 Dan Horák <dhorak[at]redhat.com> - 2.0.3-1
 - updated to 2.0.3 (#1666622)
 - Resolves: #1666622 #1659427 #1683099
