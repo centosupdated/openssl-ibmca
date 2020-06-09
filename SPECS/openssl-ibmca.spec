@@ -2,7 +2,7 @@
 
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 2.1.0
+Version: 2.1.1
 Release: 1%{?dist}
 License: ASL 2.0
 Group: System Environment/Libraries
@@ -47,6 +47,10 @@ popd
 
 
 %changelog
+* Thu May 21 2020 Dan Horák <dhorak[at]redhat.com> - 2.1.1-1
+- updated to 2.1.1 (#1780306)
+- Resolves: #1780306
+
 * Tue Nov 05 2019 Dan Horák <dhorak[at]redhat.com> - 2.1.0-1
 - updated to 2.1.0 (#1726242)
 - Resolves: #1726242, #1723854
