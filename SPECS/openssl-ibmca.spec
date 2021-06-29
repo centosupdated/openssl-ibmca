@@ -3,11 +3,13 @@
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
 Version: 2.1.1
-Release: 1%{?dist}
+Release: 1%{?dist}.1
 License: ASL 2.0
 Group: System Environment/Libraries
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+# https://github.com/opencryptoki/openssl-ibmca/commit/40928425d848827fa8427d677e37178ab3b57e50
+Patch0: %{name}-multi.patch
 Requires: libica >= 3.6.0
 BuildRequires: gcc
 BuildRequires: libica-devel >= 3.6.0
@@ -47,6 +49,10 @@ popd
 
 
 %changelog
+* Tue May 11 2021 Dan Horák <dhorak[at]redhat.com> - 2.1.1-1.1
+- Fix for multiple loading of the engine (#1957153)
+- Resolves: #1957153
+
 * Thu May 21 2020 Dan Horák <dhorak[at]redhat.com> - 2.1.1-1
 - updated to 2.1.1 (#1780306)
 - Resolves: #1780306
