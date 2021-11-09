@@ -2,18 +2,22 @@
 
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 2.1.1
-Release: 1%{?dist}.1
+Version: 2.2.0
+Release: 2%{?dist}
 License: ASL 2.0
 Group: System Environment/Libraries
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
-# https://github.com/opencryptoki/openssl-ibmca/commit/40928425d848827fa8427d677e37178ab3b57e50
-Patch0: %{name}-multi.patch
-Requires: libica >= 3.6.0
+# https://github.com/opencryptoki/openssl-ibmca/commit/34965d85fecd73bbd750e63a29d6db743759d240
+Patch0: openssl-ibmca-2.2.0-eckey.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1989064
+# https://github.com/opencryptoki/openssl-ibmca/commit/1ab83f99db06ec1f4022d93c9123921c13f67e20
+Patch1: openssl-ibmca-2.2.0-fix-registration.patch
+Requires: libica >= 3.8.0
 BuildRequires: gcc
-BuildRequires: libica-devel >= 3.6.0
+BuildRequires: libica-devel >= 3.8.0
 BuildRequires: automake libtool
+BuildRequires: openssl
 ExclusiveArch: s390 s390x
 
 
@@ -40,6 +44,13 @@ pushd src
 sed -e 's|/usr/local/lib|%{enginesdir}|' openssl.cnf.sample > openssl.cnf.sample.%{_arch}
 popd
 
+# remove generated sample configs
+rm -rf %{buildroot}%{_datadir}/%{name}
+
+
+%check
+make check
+
 
 %files
 %license LICENSE
@@ -49,9 +60,14 @@ popd
 
 
 %changelog
-* Tue May 11 2021 Dan Horák <dhorak[at]redhat.com> - 2.1.1-1.1
-- Fix for multiple loading of the engine (#1957153)
-- Resolves: #1957153
+* Mon Aug 09 2021 Dan Horák <dhorak[at]redhat.com> - 2.2.0-2
+- fix DSA and DH registration (#1989064)
+- Resolves: #1989064
+
+* Tue Jul 13 2021 Dan Horák <dhorak[at]redhat.com> - 2.2.0-1
+- updated to 2.2.0 (#1919222)
+- do not use libica software fallbacks (#1922204)
+- Resolves: #1919222 #1922204
 
 * Thu May 21 2020 Dan Horák <dhorak[at]redhat.com> - 2.1.1-1
 - updated to 2.1.1 (#1780306)
