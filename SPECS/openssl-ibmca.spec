@@ -2,17 +2,12 @@
 
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 2.2.0
-Release: 2%{?dist}
+Version: 2.2.1
+Release: 1%{?dist}
 License: ASL 2.0
 Group: System Environment/Libraries
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
-# https://github.com/opencryptoki/openssl-ibmca/commit/34965d85fecd73bbd750e63a29d6db743759d240
-Patch0: openssl-ibmca-2.2.0-eckey.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1989064
-# https://github.com/opencryptoki/openssl-ibmca/commit/1ab83f99db06ec1f4022d93c9123921c13f67e20
-Patch1: openssl-ibmca-2.2.0-fix-registration.patch
 Requires: libica >= 3.8.0
 BuildRequires: gcc
 BuildRequires: libica-devel >= 3.8.0
@@ -60,6 +55,10 @@ make check
 
 
 %changelog
+* Wed Oct 06 2021 Dan Horák <dhorak[at]redhat.com> - 2.2.1-1
+- updated to 2.2.1 (#1984971)
+- Resolves: #1984971
+
 * Mon Aug 09 2021 Dan Horák <dhorak[at]redhat.com> - 2.2.0-2
 - fix DSA and DH registration (#1989064)
 - Resolves: #1989064
