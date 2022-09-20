@@ -3,10 +3,15 @@
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
 Version: 2.2.2
-Release: 1%{?dist}
+Release: 1%{?dist}.1
 License: ASL 2.0
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+# https://bugzilla.redhat.com/show_bug.cgi?id=2069683
+# https://github.com/opencryptoki/openssl-ibmca/commit/e91e17901e0398b9a55850123ffe2cc4a0d04f34
+Patch0: %{name}-2.2.2-fix-ecx-keys.patch
+# https://github.com/opencryptoki/openssl-ibmca/commit/e59cce5af547cc4cbda2a1bce1eb2b89e959ae99
+Patch1: %{name}-2.2.2-openssl3.patch
 Requires: libica >= 4.0.0
 BuildRequires: make
 BuildRequires: gcc
@@ -55,6 +60,10 @@ make check
 
 
 %changelog
+* Wed Mar 30 2022 Dan Horák <dhorak@redhat.com> - 2.2.2-1.1
+- fix crash with ECX keys (#2069683)
+- Resolves: #2069683
+
 * Wed Feb 02 2022 Dan Horák <dan@danny.cz> - 2.2.2-1
 - updated to 2.2.2 (#2016989)
 - Resolves: #2016989
