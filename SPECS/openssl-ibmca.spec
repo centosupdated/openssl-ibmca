@@ -13,12 +13,15 @@
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
 Version: 2.3.0
-Release: 1%{?dist}
+Release: 1%{?dist}.1
 License: ASL 2.0
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 # post GA fixes
 Patch0: %{name}-%{version}-fixes.patch
+# fix provider config script
+# https://bugzilla.redhat.com/show_bug.cgi?id=2160761
+Patch1: %{name}-2.3.0-provider-config.patch
 Requires: libica >= 4.0.0
 BuildRequires: make
 BuildRequires: gcc
@@ -80,6 +83,10 @@ make check
 
 
 %changelog
+* Wed Jan 18 2023 Dan Horák <dhorak@redhat.com> - 2.3.0-1.1
+- fix provider config script (#2160761)
+- Resolves: #2160761
+
 * Thu May 19 2022 Dan Horák <dhorak@redhat.com> - 2.3.0-1
 - updated to 2.3.0 (#2044177)
 - add provider for openssl 3.x (#2044185)
