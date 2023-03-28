@@ -1,9 +1,5 @@
 %global enginesdir %(pkg-config --variable=enginesdir libcrypto)
-%global modulesdir %(openssl version -m | grep -o '".*"' | tr -d '"')
-# Above can be replaced by the following once OpenSSL commit
-# https://github.com/openssl/openssl/commit/7fde39de848f062d6db45bf9e69439db2100b9bb
-# has been included into the distribution:
-# %%global modulesdir %%(pkg-config --variable=modulesdir libcrypto)
+%global modulesdir %(pkg-config --variable=modulesdir libcrypto)
 
 %if 0%{?fedora} >= 36 || 0%{?rhel} >= 9
 %global with_openssl3 1
@@ -12,19 +8,21 @@
 
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
-Version: 2.3.0
-Release: 1%{?dist}
+Version: 2.3.1
+Release: 2%{?dist}
 License: ASL 2.0
 URL: https://github.com/opencryptoki
 Source0: https://github.com/opencryptoki/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 # post GA fixes
 Patch0: %{name}-%{version}-fixes.patch
+# warn the user about engine being deprecated
+Patch1: %{name}-2.3.1-engine-warning.patch
 Requires: libica >= 4.0.0
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: libica-devel >= 4.0.0
 BuildRequires: automake libtool
-BuildRequires: openssl
+BuildRequires: openssl >= 3.0.5
 BuildRequires: perl(FindBin)
 ExclusiveArch: s390 s390x
 
@@ -80,6 +78,14 @@ make check
 
 
 %changelog
+* Fri Jan 13 2023 Dan Horák <dhorak@redhat.com> - 2.3.1-2
+- fix provider configuration script (#2140028)
+- Resolves: #2140028
+
+* Thu Jan 12 2023 Dan Horák <dhorak@redhat.com> - 2.3.1-1
+- updated to 2.3.1 (#2110378)
+- Resolves: #2110378
+
 * Thu May 19 2022 Dan Horák <dhorak@redhat.com> - 2.3.0-1
 - updated to 2.3.0 (#2044177)
 - add provider for openssl 3.x (#2044185)
