@@ -1,7 +1,7 @@
 Summary: A dynamic OpenSSL engine for IBMCA
 Name: openssl-ibmca
 Version: 2.0.0
-Release: 2%{?dist}
+Release: 2%{?dist}.1
 License: ASL 2.0
 Group: System Environment/Libraries
 URL: https://github.com/opencryptoki
@@ -12,6 +12,8 @@ Patch0: %{name}-2.0.0-libica-soname.patch
 Patch1: %{name}-2.0.0-linking.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1655620
 Patch2: %{name}-2.0.0-rsa.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2184039
+Patch3: %{name}-2.0.0-rsa-blinding.patch
 Requires: libica >= 3.3.0
 BuildRequires: libica-devel >= 3.3.0
 BuildRequires: automake libtool
@@ -26,6 +28,7 @@ A dynamic OpenSSL engine for IBMCA crypto hardware on IBM zSeries machines.
 %patch0 -p1 -b .libica-soname
 %patch1 -p1 -b .linking
 %patch2 -p1 -b .rsa
+%patch3 -p1 -b .rsa-blinding
 
 sh ./bootstrap.sh
 
@@ -61,6 +64,10 @@ popd
 
 
 %changelog
+* Wed Apr 12 2023 Dan Horák <dhorak[at]redhat.com> - 2.0.0-2.1
+- enable RSA blinding and offload blinding setup to libica
+- Resolves: #2184039
+
 * Tue Mar 05 2019 Dan Horák <dhorak[at]redhat.com> - 2.0.0-2
 - Fix doing rsa-me, altough rsa-crt would be possible
 - Resolves: #1655620
